@@ -1,6 +1,8 @@
 package com.example.coursemanagementsystem.services;
 
 
+import com.example.coursemanagementsystem.dto.request.EnrollCourseRequest;
+import com.example.coursemanagementsystem.dto.response.EnrollmentDetail;
 import com.example.coursemanagementsystem.models.Enrollment;
 
 import java.util.List;
@@ -10,7 +12,7 @@ public interface IEnrollmentService {
 
     Enrollment getById(Integer id);
 
-    Enrollment create(Enrollment Enrollment);
+    EnrollmentDetail create(EnrollCourseRequest request) throws Exception;
 
     Enrollment update(Integer id, Enrollment Enrollment);
 

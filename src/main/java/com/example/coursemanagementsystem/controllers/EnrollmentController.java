@@ -1,6 +1,9 @@
 package com.example.coursemanagementsystem.controllers;
 
+import com.example.coursemanagementsystem.dto.request.EnrollCourseRequest;
 import com.example.coursemanagementsystem.dto.response.ApiResponse;
+import com.example.coursemanagementsystem.dto.response.EnrollmentDetail;
+import com.example.coursemanagementsystem.exceptions.BusinessException;
 import com.example.coursemanagementsystem.exceptions.ResourceNotFoundException;
 import com.example.coursemanagementsystem.models.Enrollment;
 import com.example.coursemanagementsystem.services.IEnrollmentService;
@@ -36,13 +39,14 @@ public class EnrollmentController {
         }
     }
 
-    @PostMapping
-    public ResponseEntity<ApiResponse<Enrollment>> create(@RequestBody Enrollment Enrollment) {
-        Enrollment Enrollment1 = enrollmentService.create(Enrollment);
-        if (Enrollment1 == null) {
-            return new ResponseEntity<>(new ApiResponse<>(false, "Enrollment cant be created!", null), HttpStatus.NOT_FOUND);
+    @PostMapping("/enroll-course")
+    public ResponseEntity<ApiResponse<EnrollmentDetail>> create(@RequestBody EnrollCourseRequest EnrollCourseRequest) throws Exception {
+        try {
+            EnrollmentDetail Enrollment1 = enrollmentService.create(EnrollCourseRequest);
+            return ResponseEntity.status(HttpStatus.CREATED).body(new ApiResponse<>(true, "Create Enrollment successfully!", Enrollment1));
+        } catch (ResourceNotFoundException | BusinessException e) {
+            return new ResponseEntity<>(new ApiResponse<>(false, e.getMessage(), null), HttpStatus.BAD_REQUEST);
         }
-        return ResponseEntity.status(HttpStatus.CREATED).body(new ApiResponse<>(true, "Create Enrollment successfully!", Enrollment));
     }
 
     @PutMapping("{id}")
