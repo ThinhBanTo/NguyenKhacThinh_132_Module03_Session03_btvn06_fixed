@@ -1,6 +1,7 @@
 package com.example.coursemanagementsystem.controllers;
 
 import com.example.coursemanagementsystem.dto.response.ApiResponse;
+import com.example.coursemanagementsystem.dto.response.InstructorDetail;
 import com.example.coursemanagementsystem.exceptions.ResourceNotFoundException;
 import com.example.coursemanagementsystem.models.Instructor;
 import com.example.coursemanagementsystem.services.IInstructorService;
@@ -20,8 +21,8 @@ public class InstructorController {
     }
 
     @GetMapping
-    public ResponseEntity<ApiResponse<List<Instructor>>> findAll() {
-        List<Instructor> Instructors = instructorService.getAll();
+    public ResponseEntity<ApiResponse<List<InstructorDetail>>> findAll() {
+        List<InstructorDetail> Instructors = instructorService.getAll();
         if (Instructors.isEmpty()) return ResponseEntity.noContent().build();
         return ResponseEntity.ok(new ApiResponse<>(true, "List of Instructors successfully!", Instructors));
     }

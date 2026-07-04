@@ -2,6 +2,7 @@ package com.example.coursemanagementsystem.repositories.impl;
 
 import com.example.coursemanagementsystem.models.Course;
 import com.example.coursemanagementsystem.repositories.ICourseRepo;
+import com.example.coursemanagementsystem.repositories.IInstructorRepo;
 import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;
@@ -10,7 +11,12 @@ import java.util.Optional;
 
 @Repository
 public class CourseRepo implements ICourseRepo {
+    final IInstructorRepo instructorRepo;
     List<Course> courses= new ArrayList<>();
+
+    public CourseRepo(IInstructorRepo instructorRepo) {
+        this.instructorRepo = instructorRepo;
+    }
 
     @Override
     public List<Course> findAll() {

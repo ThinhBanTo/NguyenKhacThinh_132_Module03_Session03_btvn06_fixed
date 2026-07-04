@@ -13,4 +13,7 @@ public interface IEnrollmentRepo {
     Enrollment create(Enrollment enrollment);
     Optional<Enrollment> update(Integer id, Enrollment enrollment);
     Optional<Enrollment> deleteById(Integer id);
+
+    //thêm mới b6:
+    List<Enrollment> findByCourseId(Integer courseId);
 }

@@ -1,8 +1,10 @@
 package com.example.coursemanagementsystem.repositories.impl;
 
 import com.example.coursemanagementsystem.exceptions.ResourceNotFoundException;
+import com.example.coursemanagementsystem.models.Course;
 import com.example.coursemanagementsystem.models.Instructor;
 import com.example.coursemanagementsystem.repositories.IInstructorRepo;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
 import javax.swing.text.html.Option;
@@ -16,6 +18,7 @@ public class InstructorRepo implements IInstructorRepo {
 
     @Override
     public List<Instructor> findAll() {
+        //nhiệm vụ lấy toàn bộ danh sách, xử lý nghiệp vụ ở (service)
         return Instructors;
     }
 

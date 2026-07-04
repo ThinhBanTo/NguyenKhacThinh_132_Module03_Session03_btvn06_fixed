@@ -49,4 +49,11 @@ public class EnrollmentRepo implements IEnrollmentRepo {
         Enrollments.remove(Enrollment1);
         return Optional.of(Enrollment1);
     }
+
+    //thêm mới b6:
+
+    @Override
+    public List<Enrollment> findByCourseId(Integer courseId) {
+        return Enrollments.stream().filter(e-> e.getCourseId().equals(courseId)).toList();
+    }
 }
