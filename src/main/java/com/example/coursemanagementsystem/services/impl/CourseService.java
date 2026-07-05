@@ -39,16 +39,7 @@ public class CourseService implements ICourseService {
     @Override
     public Course create(Course course) {
         if (instructorRepo.findById(course.getInstructorId()).isEmpty()) return null;
-
-        //thêm cho bài 6: khi tạo course ném nó vào List course của InstructorId đó
-        Course newCourse = courseRepo.create(course);
-        Instructor instructor = instructorRepo.findById(course.getInstructorId()).orElseThrow(() -> new ResourceNotFoundException("Instructor not found"));
-        //trường hợp danh sách null
-        List<Course> courses = instructor.getCourses();
-        if (courses != null) {
-            courses.add(newCourse);
-        }
-        return newCourse;
+        return courseRepo.create(course);
     }
 
     @Override
